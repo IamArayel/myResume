@@ -1,0 +1,48 @@
+/*
+ * Planning de l'alternance CDA (source : planning officiel du campus Expernet).
+ * Une ligne par étape : [début, fin, intitulé, type]. Type : 'module' ou 'entreprise'.
+ * Les durées sont calculées à partir des dates : ne pas les saisir ici.
+ */
+window.FORMATION_STEPS = [
+    ['2025-10-20', '2025-10-24', 'Développement Web côté client', 'module'],
+    ['2025-10-27', '2025-11-14', 'Entreprise', 'entreprise'],
+    ['2025-11-17', '2025-11-28', 'Développement Web côté serveur (PHP & Symfony)', 'module'],
+    ['2025-12-01', '2026-01-09', 'Entreprise', 'entreprise'],
+    ['2026-01-12', '2026-01-16', 'Conduite de projet', 'module'],
+    ['2026-01-19', '2026-01-23', 'Développement Web côté serveur (PHP & Symfony)', 'module'],
+    ['2026-01-26', '2026-02-13', 'Entreprise', 'entreprise'],
+    ['2026-02-16', '2026-02-20', "Introduction à l'IA / Python", 'module'],
+    ['2026-02-23', '2026-03-13', 'Entreprise', 'entreprise'],
+    ['2026-03-16', '2026-03-20', 'Le langage de requête SQL', 'module'],
+    ['2026-03-23', '2026-03-27', 'Procédures stockées avec PL/SQL', 'module'],
+    ['2026-03-30', '2026-04-17', 'Entreprise', 'entreprise'],
+    ['2026-04-20', '2026-05-01', 'Spring Boot', 'module'],
+    ['2026-05-04', '2026-05-07', 'Expernet Hackathon', 'module'],
+    ['2026-05-11', '2026-06-19', 'Entreprise', 'entreprise'],
+    ['2026-06-22', '2026-07-03', 'MSP 1 : Développer une application sécurisée', 'module'],
+    ['2026-07-06', '2026-08-07', 'Entreprise', 'entreprise'],
+    ['2026-08-10', '2026-08-21', 'Analyse et conception', 'module'],
+    ['2026-08-24', '2026-09-25', 'Entreprise', 'entreprise'],
+    ['2026-09-28', '2026-10-09', 'DevOps', 'module'],
+    ['2026-10-12', '2026-11-20', 'Entreprise', 'entreprise'],
+    ['2026-11-23', '2026-12-11', 'MSP 2 : Concevoir et développer une application sécurisée', 'module'],
+    ['2026-12-14', '2027-01-15', 'Entreprise', 'entreprise'],
+    ['2027-01-18', '2027-01-22', 'Spring Boot', 'module'],
+    ['2027-01-25', '2027-01-29', 'Spring Security', 'module'],
+    ['2027-02-01', '2027-03-05', 'Entreprise', 'entreprise'],
+    ['2027-03-08', '2027-03-12', 'Spring Security', 'module'],
+    ['2027-03-15', '2027-03-19', 'Flutter', 'module'],
+    ['2027-03-22', '2027-04-09', 'Entreprise', 'entreprise'],
+    ['2027-04-12', '2027-04-16', 'Hacking éthique', 'module'],
+    ['2027-04-19', '2027-05-14', 'Entreprise', 'entreprise'],
+    ['2027-05-17', '2027-05-21', 'Anglais', 'module'],
+    ['2027-05-24', '2027-06-11', 'Entreprise', 'entreprise'],
+    ['2027-06-14', '2027-06-25', "Développement d'une application mobile Android", 'module'],
+    ['2027-06-28', '2027-07-16', 'Entreprise', 'entreprise'],
+    ['2027-07-19', '2027-07-30', "MSP 3 : Préparer le déploiement d'une application sécurisée", 'module'],
+    ['2027-08-02', '2027-08-20', 'Entreprise', 'entreprise'],
+    ['2027-08-23', '2027-08-27', 'Examen blanc', 'module'],
+    ['2027-08-30', '2027-09-03', 'Entreprise', 'entreprise'],
+    ['2027-09-06', '2027-09-10', 'Examen final : présentation du TP', 'module'],
+    ['2027-09-13', '2027-10-01', 'Entreprise (fin de contrat)', 'entreprise']
+];
