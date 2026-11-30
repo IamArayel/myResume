@@ -474,11 +474,80 @@
              id="tab-projets"
              role="tabpanel"
              aria-labelledby="btn-projets">
-            <div class="p-5 text-center">
-                <h2 class="h4">Section en travaux</h2>
-                <p>Cette section est actuellement en cours de développement. Revenez bientôt pour découvrir mes projets personnels !</p>
-                <i class="fa-solid fa-person-digging fa-3x mt-3 text-secondary"></i>
-            </div>
+            <section class="p-4" aria-labelledby="projets-title">
+                <h2 class="h5 mb-4" id="projets-title"><i class="fa-solid fa-folder-open"></i> Quelques projets publics réalisés</h2>
+                <div class="row g-4">
+
+                    <div class="col-12 col-md-6">
+                        <article class="project-card" id="projet-vennplay" tabindex="0">
+                            <h3 class="h6">VennPlay</h3>
+                            <p class="mb-0 small">Compare les bibliothèques Steam de plusieurs joueurs pour afficher les jeux qu'ils possèdent en commun.</p>
+                            <ul class="project-techs" aria-label="Technologies utilisées">
+                                <li class="project-tech"><i class="fa-brands fa-node-js"></i> Node.js / Express</li>
+                                <li class="project-tech"><i class="fa-brands fa-vuejs"></i> Vue.js</li>
+                                <li class="project-tech"><i class="fa-brands fa-sass"></i> SCSS</li>
+                                <li class="project-tech"><i class="fa-brands fa-steam"></i> API Steam</li>
+                            </ul>
+                            <p class="project-hint text-secondary">Touchez la carte pour voir l'aperçu</p>
+                            <figure class="project-shot">
+                                <img src="img/projets/vennplay.webp" alt="Capture de l'interface de VennPlay" width="1280" height="1081" loading="lazy">
+                            </figure>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <article class="project-card" id="projet-pretoutil" tabindex="0">
+                            <h3 class="h6">Prêt'Outil</h3>
+                            <p class="mb-0 small">Application de prêt de matériel pour une association : catalogue, réservations, suivi des sorties et des retours, accès par rôles. Réalisée en binôme.</p>
+                            <ul class="project-techs" aria-label="Technologies utilisées">
+                                <li class="project-tech"><i class="fa-brands fa-symfony"></i> Symfony</li>
+                                <li class="project-tech"><i class="fa-solid fa-database"></i> PostgreSQL</li>
+                                <li class="project-tech"><i class="fa-solid fa-leaf"></i> MongoDB</li>
+                                <li class="project-tech"><i class="fa-solid fa-wind"></i> Tailwind CSS</li>
+                                <li class="project-tech"><i class="fa-brands fa-docker"></i> Docker</li>
+                            </ul>
+                            <p class="project-hint text-secondary">Touchez la carte pour voir l'aperçu</p>
+                            <figure class="project-shot">
+                                <img src="img/projets/pretoutil.webp" alt="Capture de l'interface de Prêt'Outil" width="1280" height="800" loading="lazy">
+                            </figure>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <article class="project-card" id="projet-bijouterie" tabindex="0">
+                            <h3 class="h6">L'atelier de Ninou</h3>
+                            <p class="mb-0 small">eBoutique de bijoux artisanaux en pierres semi-précieuses : catalogue, panier et paiement en ligne, avec tests de bout en bout.</p>
+                            <ul class="project-techs" aria-label="Technologies utilisées">
+                                <li class="project-tech"><i class="fa-brands fa-symfony"></i> Symfony</li>
+                                <li class="project-tech"><i class="fa-solid fa-code"></i> Twig</li>
+                                <li class="project-tech"><i class="fa-brands fa-stripe-s"></i> Stripe</li>
+                                <li class="project-tech"><i class="fa-solid fa-vial"></i> Playwright</li>
+                            </ul>
+                            <p class="project-hint text-secondary">Touchez la carte pour voir l'aperçu</p>
+                            <figure class="project-shot">
+                                <img src="img/projets/bijouterie.webp" alt="Capture de l'interface de L'atelier de Ninou" width="1280" height="1030" loading="lazy">
+                            </figure>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <article class="project-card" id="projet-guesswhosebum" tabindex="0">
+                            <h3 class="h6">GuessWhoseBum</h3>
+                            <p class="mb-0 small">Jeu de devinette : une photo très zoomée se dévoile complètement au clic pour révéler la réponse. Fond animé en particules et thème clair / sombre.</p>
+                            <ul class="project-techs" aria-label="Technologies utilisées">
+                                <li class="project-tech"><i class="fa-brands fa-vuejs"></i> Vue 3</li>
+                                <li class="project-tech"><i class="fa-solid fa-bolt"></i> Vite</li>
+                                <li class="project-tech"><i class="fa-solid fa-paintbrush"></i> Canvas API</li>
+                            </ul>
+                            <p class="project-hint text-secondary">Touchez la carte pour voir l'aperçu</p>
+                            <figure class="project-shot">
+                                <img src="img/projets/guesswhosebum.webp" alt="Capture de l'interface de GuessWhoseBum" width="1280" height="774" loading="lazy">
+                            </figure>
+                        </article>
+                    </div>
+
+                </div>
+            </section>
         </div>
     </div>
 </main>

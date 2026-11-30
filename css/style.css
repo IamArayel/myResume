@@ -768,3 +768,93 @@ body.dark-mode .timeline-wrapper::-webkit-scrollbar-thumb {
     border-top-color:    var(--popover-bg) !important;
     border-bottom-color: var(--popover-bg) !important;
 }
+
+/* =========================================
+   9. PROJETS (onglet "Mes projets")
+   ========================================= */
+.project-card {
+    position:         relative;
+    aspect-ratio:     5 / 4; /* proche du ratio des captures : peu de bandes vides */
+    padding:          1.5rem;
+    border-radius:    0.75rem;
+    background-color: var(--neu-bg);
+    color:            var(--neu-text);
+    box-shadow:       var(--neu-shadow);
+    transition:       box-shadow 0.2s ease-in-out;
+}
+
+.project-card:hover,
+.project-card:focus-visible {
+    box-shadow: var(--neu-shadow-hover);
+    outline:    none;
+}
+
+.project-card:focus-visible {
+    box-shadow: var(--neu-shadow-hover), 0 0 0 3px var(--highlight);
+}
+
+.project-card h3 {
+    color:         var(--text-header);
+    margin-bottom: 0.5rem;
+}
+
+.project-techs {
+    display:    flex;
+    flex-wrap:  wrap;
+    gap:        0.4rem;
+    padding:    0;
+    margin:     1rem 0 0;
+    list-style: none;
+}
+
+.project-tech {
+    padding:          0.15rem 0.6rem;
+    border-radius:    1rem;
+    font-size:        0.8rem;
+    font-weight:      600;
+    background-color: var(--bg-body);
+    box-shadow:       var(--neu-shadow-active);
+}
+
+/* Capture d'écran révélée au survol / focus / tap */
+.project-shot {
+    position:       absolute;
+    inset:          0;
+    margin:         0;
+    overflow:       hidden;
+    border-radius:  inherit;
+    background:     var(--neu-bg);
+    opacity:        0;
+    pointer-events: none;
+    transition:     opacity 0.3s ease-in-out;
+}
+
+.project-shot img {
+    width:           100%;
+    height:          100%;
+    object-fit:      contain; /* capture entière, sans rognage */
+}
+
+.project-card:hover .project-shot,
+.project-card:focus .project-shot {
+    opacity: 1;
+}
+
+.project-hint {
+    display:    none;
+    font-size:  0.75rem;
+    margin-top: 0.75rem;
+}
+
+@media (hover: none) {
+    .project-hint {
+        display: block;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .project-shot {
+        transition: none;
+    }
+}
