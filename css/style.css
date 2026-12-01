@@ -288,12 +288,14 @@ body.dark-mode #download-cv-btn:active, body.dark-mode #download-cv-btn.active {
     box-shadow: 0 4px 3px 1px #2a2a2a, 0 6px 8px #101010, 0 -4px 4px #121212, 0 -6px 4px #2f2f2f, inset 0 0 6px 4px #0d0d0d, inset 0 0 30px #161616;
 }
 
-/* --- Theme Toggle Button : même style que les autres boutons, en version ronde --- */
+/* --- Toggles (thème et style) : même style que les autres boutons, en version ronde --- */
 .theme-toggle {
     position: absolute;
     top:      1rem;
     right:    1rem;
     z-index:  1000;
+    display:  flex;
+    gap:      0.75rem;
 }
 
 .theme-toggle-btn {
@@ -303,9 +305,9 @@ body.dark-mode #download-cv-btn:active, body.dark-mode #download-cv-btn.active {
     font-size:     1.5rem;
 }
 
-/* Dark override spécifique pour la couleur de l'icône */
-body.dark-mode .theme-toggle-btn,
-body.dark-mode .theme-toggle-btn:hover {
+/* Dark override spécifique pour la couleur de l'icône du soleil */
+body.dark-mode #themeToggle,
+body.dark-mode #themeToggle:hover {
     color: #ffd700;
 }
 
