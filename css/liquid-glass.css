@@ -1,0 +1,282 @@
+/* =========================================
+   STYLE LIQUID GLASS (alternative au neumorphisme)
+   Actif via body.liquid-style, combinable avec body.dark-mode.
+   Le verre réfractif est dessiné par js/liquid-glass.js (classe .is-liquid-glass) ;
+   les règles CSS ci-dessous servent de rendu de base et de secours.
+   ========================================= */
+
+/* --- 1. Variables --- */
+body.liquid-style {
+    --bg-body:           #f3f5fb;
+    --glass-bg:          rgba(255, 255, 255, 0.28);
+    --glass-solid:       #f3f5fb;
+    --glass-border:      rgba(255, 255, 255, 0.7);
+    --glass-filter:      blur(10px) saturate(1.8);
+    --glass-active-bg:   rgba(47, 111, 214, 0.18);
+    --glass-shadow:      0 10px 30px rgba(16, 22, 34, 0.14);
+
+    /* Teinte de lisibilité du contenu de <main> (fond simple, sans backdrop-filter qui couperait la réfraction) */
+    --cv-container-bg:   rgba(255, 255, 255, 0.45);
+    --cv-shadow:         rgba(16, 22, 34, 0.12);
+
+    /* Fin des reliefs neumorphiques : simple liseré de verre */
+    --neu-bg:            transparent;
+    --neu-shadow:        var(--glass-shadow);
+    --neu-shadow-hover:  var(--glass-shadow);
+    --neu-shadow-active: inset 0 0 0 1px var(--glass-border);
+
+    /* Scène de fond */
+    --scene-bg:
+        radial-gradient(ellipse at 82% 14%, #dfe2ff, transparent 55%),
+        radial-gradient(ellipse at 8% 92%, #dcefff, transparent 56%),
+        #f3f5fb;
+    --ray-1: #ff3b72; --ray-2: #ff7a45; --ray-3: #ffc23d; --ray-4: #25d98a;
+    --ray-5: #14c8d4; --ray-6: #2576ff; --ray-7: #6b5cff; --ray-8: #c04dff;
+    --rays-filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.9));
+}
+
+body.liquid-style.dark-mode {
+    --bg-body:           #070910;
+    --glass-bg:          rgba(24, 30, 48, 0.35);
+    --glass-solid:       #111725;
+    --glass-border:      rgba(184, 203, 255, 0.18);
+    --glass-active-bg:   rgba(138, 180, 248, 0.22);
+    --glass-shadow:      0 10px 30px rgba(0, 0, 0, 0.45);
+
+    --cv-container-bg:   rgba(7, 9, 16, 0.5);
+    --cv-shadow:         rgba(0, 0, 0, 0.5);
+
+    --scene-bg:
+        radial-gradient(ellipse at 82% 14%, rgba(32, 36, 72, 0.6), transparent 55%),
+        radial-gradient(ellipse at 8% 92%, #14192d, transparent 56%),
+        #070910;
+    --ray-1: #f87898; --ray-2: #ffa485; --ray-3: #ffdc91; --ray-4: #adf7bc;
+    --ray-5: #73eddc; --ray-6: #75bdff; --ray-7: #9299ff; --ray-8: #df9dfe;
+    --rays-filter: drop-shadow(0 0 6px rgba(150, 175, 255, 0.6));
+}
+
+/* Accessibilité : transparence réduite à la demande du système */
+@media (prefers-reduced-transparency: reduce) {
+    body.liquid-style {
+        --glass-bg:        var(--glass-solid);
+        --cv-container-bg: var(--glass-solid);
+        --glass-filter:    none;
+    }
+}
+
+/* --- 2. Scène de fond : rayons arc-en-ciel (remplace les particules) --- */
+.liquid-scene {
+    display:        none;
+    position:       fixed;
+    inset:          0;
+    z-index:        var(--z-background);
+    overflow:       hidden;
+    pointer-events: none;
+    background:     var(--scene-bg);
+}
+
+body.liquid-style .liquid-scene {
+    display: block;
+}
+
+/* visibility (et non display) : particles.js garde la taille de son canvas pour le retour au neumorphisme */
+body.liquid-style #particles-js {
+    visibility: hidden;
+}
+
+.liquid-rays {
+    position:  absolute;
+    top:       50%;
+    left:      50%;
+    width:     170%;
+    display:   grid;
+    transform: translate(-50%, -50%) rotate(-22deg);
+    filter:    var(--rays-filter);
+    animation: liquid-rays-sway 18s ease-in-out infinite alternate;
+
+    /* Onde de 240px de long, raccord sans couture d'une période à l'autre */
+    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='40' viewBox='0 0 240 40'%3E%3Cpath d='M0 20 C40 4 80 4 120 20 S200 36 240 20' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E");
+    --wave-fade: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+}
+
+/* Chaque rayon est une bande colorée découpée par le masque en forme d'onde */
+.liquid-rays i {
+    position:   relative;
+    display:    block;
+    height:     40px;
+    /* Reflet lumineux peint dans le fond : il reste découpé par le masque en forme d'onde
+       (un pseudo-élément animé en transform passerait sur un calque qui échappe au masque) */
+    background:
+        linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent) -25% 0 / 18% 100% no-repeat,
+        var(--ray);
+    -webkit-mask:           var(--wave) 0 0 / 240px 100% repeat-x, var(--wave-fade);
+    mask:                   var(--wave) 0 0 / 240px 100% repeat-x, var(--wave-fade);
+    -webkit-mask-composite: source-in;
+    mask-composite:         intersect;
+    /* Même vitesse de défilement pour tous (sinon les lignes finiraient par se croiser) ;
+       la respiration propre à chaque ligne lui donne sa trajectoire */
+    animation:
+        liquid-ray-wave 6s linear infinite,
+        liquid-ray-breathe var(--breathe-duration, 7s) ease-in-out infinite alternate,
+        liquid-ray-glint 9s linear infinite;
+    animation-delay: var(--wave-delay, 0s), var(--breathe-delay, 0s), var(--glint-delay, 0s);
+}
+
+/* Les ondes se chevauchent : un rayon tous les 14px */
+.liquid-rays i + i {
+    margin-top: -26px;
+}
+
+/* Deux faisceaux : un en haut, un en bas de l'écran */
+.liquid-rays--top {
+    top: 26%;
+}
+
+.liquid-rays--bottom {
+    top:             80%;
+    animation-delay: -9s;
+}
+
+/* Chaque ligne respire à son rythme. Écart max entre voisines ~12,7px pour 14px d'espacement :
+   amplitude 75-115 % (4,8px) + dérive ±1,5px (3px) + déphasage 0,1s (1,5px) + épaisseurs (3,4px) */
+.liquid-rays i:nth-child(1) { --ray: var(--ray-1); --wave-delay: 0s;    --breathe-duration: 5.3s; --breathe-delay: 0s;    --glint-delay: 0s; }
+.liquid-rays i:nth-child(2) { --ray: var(--ray-2); --wave-delay: -0.1s; --breathe-duration: 7.9s; --breathe-delay: -3.2s; --glint-delay: -2.7s; }
+.liquid-rays i:nth-child(3) { --ray: var(--ray-3); --wave-delay: -0.2s; --breathe-duration: 6.4s; --breathe-delay: -1.1s; --glint-delay: -5.4s; }
+.liquid-rays i:nth-child(4) { --ray: var(--ray-4); --wave-delay: -0.3s; --breathe-duration: 8.7s; --breathe-delay: -5.6s; --glint-delay: -1.3s; }
+.liquid-rays i:nth-child(5) { --ray: var(--ray-5); --wave-delay: -0.4s; --breathe-duration: 5.9s; --breathe-delay: -2.4s; --glint-delay: -4s; }
+.liquid-rays i:nth-child(6) { --ray: var(--ray-6); --wave-delay: -0.5s; --breathe-duration: 7.2s; --breathe-delay: -6.1s; --glint-delay: -6.7s; }
+.liquid-rays i:nth-child(7) { --ray: var(--ray-7); --wave-delay: -0.6s; --breathe-duration: 9.4s; --breathe-delay: -0.7s; --glint-delay: -3.1s; }
+.liquid-rays i:nth-child(8) { --ray: var(--ray-8); --wave-delay: -0.7s; --breathe-duration: 6.8s; --breathe-delay: -4.3s; --glint-delay: -7.9s; }
+
+@keyframes liquid-rays-sway {
+    from { transform: translate(-50%, -62%) rotate(-26deg); }
+    to   { transform: translate(-50%, -38%) rotate(-17deg); }
+}
+
+/* Glissement d'une période d'onde : ondulation continue */
+@keyframes liquid-ray-wave {
+    from { -webkit-mask-position: 0 0, 0 0;     mask-position: 0 0, 0 0; }
+    to   { -webkit-mask-position: 240px 0, 0 0; mask-position: 240px 0, 0 0; }
+}
+
+/* Respiration : amplitude de l'onde et légère dérive verticale */
+@keyframes liquid-ray-breathe {
+    from { transform: translateY(-1.5px) scaleY(0.75); }
+    to   { transform: translateY(1.5px) scaleY(1.15); }
+}
+
+/* Reflet qui parcourt chaque rayon */
+@keyframes liquid-ray-glint {
+    from { background-position: -25% 0, 0 0; }
+    to   { background-position: 125% 0, 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .liquid-rays,
+    .liquid-rays i {
+        animation: none;
+    }
+}
+
+/* --- 3. Conteneur principal : presque transparent pour laisser passer les rayons --- */
+/* Pas de backdrop-filter ici : il couperait la réfraction des éléments enfants */
+body.liquid-style .cv-container {
+    border:     1px solid var(--glass-border);
+    box-shadow: 0 1.5rem 4rem var(--cv-shadow);
+}
+
+/* Onglet "Mon C.V." : la colonne de gauche et chaque section de droite deviennent des panneaux de verre */
+body.liquid-style #tab-cv .cv-left {
+    border-radius: 14px;
+}
+
+body.liquid-style #tab-cv .col-lg-9 > section {
+    padding:       1.25rem 1.25rem 0.75rem;
+    border-radius: 14px;
+}
+
+body.liquid-style .project-tech {
+    background-color: var(--glass-bg);
+}
+
+/* La capture d'un projet doit masquer le texte de la carte : fond opaque */
+body.liquid-style .project-shot {
+    background: var(--glass-solid);
+}
+
+/* --- 4. Verre CSS de base (secours si le moteur ne charge pas) --- */
+/* Sélecteurs explicites : on ne touche pas aux boutons internes de la timeline */
+body.liquid-style .theme-toggle-btn,
+body.liquid-style .button-tab,
+body.liquid-style #download-cv-btn,
+body.liquid-style .tl-neu,
+body.liquid-style .project-card,
+body.liquid-style #tab-cv .cv-left,
+body.liquid-style #tab-cv .col-lg-9 > section,
+body.liquid-style .tl-all summary {
+    background-color:        var(--glass-bg);
+    background-image:        none;
+    border:                  1px solid var(--glass-border);
+    box-shadow:              var(--glass-shadow);
+    text-shadow:             none;
+    backdrop-filter:         var(--glass-filter);
+    -webkit-backdrop-filter: var(--glass-filter);
+}
+
+@media (hover: hover) {
+    body.liquid-style .theme-toggle-btn:hover,
+    body.liquid-style .button-tab:hover,
+    body.liquid-style #download-cv-btn:hover,
+    body.liquid-style .project-card:hover {
+        box-shadow: var(--glass-shadow);
+    }
+}
+
+body.liquid-style .theme-toggle-btn:active,
+body.liquid-style .button-tab:active,
+body.liquid-style #download-cv-btn:active,
+body.liquid-style .button-tab.active {
+    box-shadow: var(--glass-shadow);
+}
+
+/* Onglet actif : teinte d'accent dans le verre */
+body.liquid-style .button-tab.active {
+    background-color: var(--glass-active-bg);
+    color:            var(--tl-accent);
+}
+
+/* --- 5. Éléments pris en charge par le moteur quick-liquid --- */
+/* Le moteur dessine lui-même flou, réfraction, reflets et ombre : on retire le verre CSS */
+body.liquid-style .theme-toggle-btn.is-liquid-glass,
+body.liquid-style .button-tab.is-liquid-glass,
+body.liquid-style #download-cv-btn.is-liquid-glass,
+body.liquid-style .tl-neu.is-liquid-glass,
+body.liquid-style .project-card.is-liquid-glass,
+body.liquid-style #tab-cv .cv-left.is-liquid-glass,
+body.liquid-style #tab-cv .col-lg-9 > section.is-liquid-glass {
+    background-color:        transparent;
+    border-color:            transparent !important; /* écrase .border-dark de Bootstrap, lui-même en !important */
+    backdrop-filter:         none;
+    -webkit-backdrop-filter: none;
+}
+
+body.liquid-style .button-tab.active.is-liquid-glass {
+    background-color: var(--glass-active-bg);
+}
+
+/* Le moteur enveloppe le contenu dans .ql-content : on conserve la mise en page de l'hôte */
+body.liquid-style .is-liquid-glass > .ql-content {
+    display:         inherit;
+    flex-direction:  inherit;
+    align-items:     inherit;
+    justify-content: inherit;
+    gap:             inherit;
+}
+
+/* Carte projet : le contenu occupe toute la carte pour que la capture la recouvre entièrement
+   (!important nécessaire : le moteur pose position:relative en style inline) */
+body.liquid-style .project-card.is-liquid-glass > .ql-content {
+    position: absolute !important;
+    inset:    0;
+    padding:  1.5rem;
+}
