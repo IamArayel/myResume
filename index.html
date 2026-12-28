@@ -581,7 +581,7 @@
     </span> -
 
     <span class="p-2">
-        Copyright &copy; <script>document.write(new Date().getFullYear())</script>
+        Copyright &copy; <script src="js/copyright-year.js"></script>
         <a class="text-dark" href="https://anthonydegeilh.dev/">Anthony DÉGEILH</a>
     </span>
 
@@ -607,172 +607,16 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 
 <!--Popover-->
-<script>
-    // Initialiser les popovers
-    const popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
-    const popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
-        return new bootstrap.Popover(popoverTriggerEl, {
-            html: true
-        })
-    })
-</script>
+<script src="js/popovers.js"></script>
 
 <!--Confettis (développé par l'équipe de Google/Chrome DevRel)-->
 <script src="js/canvas-confetti.min.js"></script>
 
 <!--réglages du fichier js 'canvas-confetti'-->
-<script>
-    // 1. Ciblage de l'élément HTML
-    const motConfetti = document.getElementById('confettis');
-
-    // 2. Initialisation des variables pour les confettis
-    let animationFrameId = null;
-    const duration = 0.75 * 1000; // 2 secondes de confettis
-    const defaults = {
-        startVelocity: 10,
-        spread: 360, // Angle maximal de dispersion des confettis
-        ticks: 60,
-        zIndex: 99999,
-        shapes: ['star']
-    };
-
-    // 3. Fonction pour lancer les confettis en continu
-    function launchConfetti() {
-        // Si l'animation est déjà lancée, ne rien faire
-        if (animationFrameId) return;
-
-        // Fonction qui tire les confettis jusqu'à ce que la durée soit écoulée
-        const animationEnd = Date.now() + duration;
-
-        function frame() {
-            const timeLeft = animationEnd - Date.now();
-            // Le scalar est utilisé pour diminuer progressivement la quantité
-            const currentScalar = Math.max(0.3, timeLeft / duration);
-
-            // Calcul de la position de l'élément
-            const rect = motConfetti.getBoundingClientRect();
-
-            // Position de l'origine (Normalisée entre 0 et 1)
-            const leftOriginX = rect.left / window.innerWidth;
-            const rightOriginX = rect.right / window.innerWidth;
-            // Place l'origine au centre vertical de l'élément
-            const originY = (rect.top + rect.height / 2) / window.innerHeight;
-
-            // Tir 1 (Gauche)
-            confetti(Object.assign({}, defaults, {
-                particleCount: 1,
-                origin: { x: leftOriginX, y: originY },
-                colors: ['#F3B603'],
-                scalar: currentScalar, // Utilisation du scalar dynamique
-            }));
-
-            // Tir 2 (Droite)
-            confetti(Object.assign({}, defaults, {
-                particleCount: 1,
-                origin: { x: rightOriginX, y: originY },
-                colors: ['#32E0A8'],
-                scalar: currentScalar, // Utilisation du scalar dynamique
-            }));
-
-            // Tir 3 (Droite)
-            confetti(Object.assign({}, defaults, {
-                particleCount: 1,
-                origin: { x: rightOriginX, y: originY },
-                colors: ['#2E2E4D'],
-                scalar: currentScalar, // Utilisation du scalar dynamique
-            }));
-
-            // Continuer l'animation si le temps n'est pas écoulé
-            if (timeLeft > 0) {
-                animationFrameId = requestAnimationFrame(frame);
-            } else {
-                animationFrameId = null;
-            }
-        }
-
-        animationFrameId = requestAnimationFrame(frame);
-    }
-
-    // 4. Fonction pour arrêter/réinitialiser l'animation (bad case)
-    function stopConfetti() {
-        if (animationFrameId) {
-            cancelAnimationFrame(animationFrameId);
-            animationFrameId = null;
-        }
-    }
-
-    // 5. Ajoute les écouteurs d'événements
-    motConfetti.addEventListener('mouseover', launchConfetti);
-    motConfetti.addEventListener('focus', launchConfetti);
-    motConfetti.addEventListener('mouseout', stopConfetti);
-    motConfetti.addEventListener('blur', stopConfetti);
-</script>
+<script src="js/confetti.js"></script>
 
 <!-- Toggle du thème -->
-<script>
-    // Gestion du toggle mode clair/sombre
-    const themeToggle = document.getElementById('themeToggle');
-    const body = document.body;
-
-    // Reconstruit l'icône : fonctionne aussi si le kit Font Awesome a remplacé le <i> par un <svg>
-    // (on cible .toggle-icon pour ne pas écraser les calques ajoutés par le moteur Liquid Glass)
-    function setThemeIcon(isDark) {
-        themeToggle.querySelector('.toggle-icon').innerHTML = '<i class="fa-solid ' + (isDark ? 'fa-sun' : 'fa-moon') + '" aria-hidden="true"></i>';
-        themeToggle.setAttribute('aria-pressed', String(isDark));
-    }
-
-    // Fonction utilitaire pour adapter le thème des particules
-    function updateParticlesTheme(isDark) {
-        const particlesContainer = document.getElementById('particles-js');
-
-        // Couleur de fond du canvas
-        if (particlesContainer) {
-            particlesContainer.style.backgroundColor = isDark ? '#1a1a1a' : '#f8f9fa';
-        }
-
-        // Sécurisation si particles.js n'est pas encore initialisé
-        if (!window.pJSDom || !window.pJSDom.length || !window.pJSDom[0].pJS) {
-            return;
-        }
-
-        const pJS = window.pJSDom[0].pJS;
-        const color = isDark ? '#f5f5f5' : '#000000';
-
-        // Couleur des particules et des lignes de liaison
-        pJS.particles.color.value = color;
-        pJS.particles.line_linked.color = color;
-
-        // Recalcul complet de la config pour prise en compte immédiate
-        if (pJS.fn && typeof pJS.fn.particlesRefresh === 'function') {
-            pJS.fn.particlesRefresh();
-        }
-    }
-
-    // Vérifier si un thème est déjà enregistré
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark') {
-        body.classList.add('dark-mode');
-    }
-    setThemeIcon(body.classList.contains('dark-mode'));
-
-    // Appliquer la bonne palette de particules après chargement complet
-    window.addEventListener('load', function () {
-        updateParticlesTheme(body.classList.contains('dark-mode'));
-    });
-
-    // Toggle au clic
-    themeToggle.addEventListener('click', function() {
-        body.classList.toggle('dark-mode');
-
-        const isDark = body.classList.contains('dark-mode');
-
-        setThemeIcon(isDark);
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
-
-        // Adapter les particules au thème courant
-        updateParticlesTheme(isDark);
-    });
-</script>
+<script src="js/theme-toggle.js"></script>
 
 <!-- Toggle du style (neumorphique / Liquid Glass) -->
 <script src="js/style-toggle.js"></script>
@@ -781,125 +625,7 @@
 
 <!--Particles en fond.js-->
 <script src="js/particles.min.js"></script>
-<script>
-    particlesJS('particles-js', {
-        "particles": {
-            "number": {
-                "value": 80,
-                "density": {
-                    "enable": true,
-                    "value_area": 800
-                }
-            },
-            "color": {
-                "value": "#000000"
-            },
-            "shape": {
-                "type": "circle",
-                "stroke": {
-                    "width": 0,
-                    "color": "#000000"
-                },
-                "polygon": {
-                    "nb_sides": 5
-                }
-            },
-            "opacity": {
-                "value": 0.5,
-                "random": false,
-                "anim": {
-                    "enable": false,
-                    "speed": 1,
-                    "opacity_min": 0.1,
-                    "sync": false
-                }
-            },
-            "size": {
-                "value": 3,
-                "random": true,
-                "anim": {
-                    "enable": false,
-                    "speed": 40,
-                    "size_min": 0.1,
-                    "sync": false
-                }
-            },
-            "line_linked": {
-                "enable": true,
-                "distance": 150,
-                "color": "#000000",
-                "opacity": 0.4,
-                "width": 1
-            },
-            "move": {
-                "enable": true,
-                "speed": 6,
-                "direction": "none",
-                "random": false,
-                "straight": false,
-                "out_mode": "out",
-                "bounce": false,
-                "attract": {
-                    "enable": false,
-                    "rotateX": 600,
-                    "rotateY": 1200
-                }
-            }
-        },
-        "interactivity": {
-            "detect_on": "window",
-            "events": {
-                "onhover": {
-                    "enable": true,
-                    "mode": "repulse"
-                },
-                "onclick": {
-                    "enable": true,
-                    "mode": "push"
-                },
-                "resize": true
-            },
-            "modes": {
-                "grab": {
-                    "distance": 400,
-                    "line_linked": {
-                        "opacity": 1
-                    }
-                },
-                "bubble": {
-                    "distance": 400,
-                    "size": 40,
-                    "duration": 2,
-                    "opacity": 8,
-                    "speed": 3
-                },
-                "repulse": {
-                    "distance": 200,
-                    "duration": 0.4
-                },
-                "push": {
-                    "particles_nb": 4
-                },
-                "remove": {
-                    "particles_nb": 2
-                }
-            }
-        },
-        "retina_detect": true,
-        "config_demo": {
-            "hide_card": false,
-            "background_color": "#b61924",
-            "background_image": "",
-            "background_position": "50% 50%",
-            "background_repeat": "no-repeat",
-            "background_size": "cover"
-        }
-    });
-    // Adapter immédiatement les particules au thème initial
-    if (typeof updateParticlesTheme === 'function') {
-    updateParticlesTheme(document.body.classList.contains('dark-mode'));
-    }
-</script>
+<script src="js/particles-background.js"></script>
 
 <!-- Timeline du parcours de formation (données puis calcul et rendu) -->
 <script src="js/timeline-data.js"></script>
@@ -907,114 +633,10 @@
 
 
 <!-- Script pour les compteurs (corrigé v2) -->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Proxy nginx du VPS vers api.counterapi.dev (les appels directs depuis anthonydegeilh.dev reçoivent un 503)
-    const visitsUrl = '/counter/visiteursuniques';
-    const downloadsUrl = '/counter/cvdownloads';
-
-    const visitorCountEl = document.getElementById('visitor-count');
-    const downloadCountEl = document.getElementById('cv-download-count');
-    const downloadBtn = document.getElementById('download-cv-btn');
-    const visitedFlag = 'anthonydegeilh-cv-visited-flag';
-
-    function safeNumberFromResponse(data) {
-        if (!data) return 0;
-        // Plusieurs formes possibles renvoyées par l'API V2 :
-        // 1) {"code":"200","data":{...,"up_count":N,...}}
-        // 2) {"up_count":N} ou {"value":N} (selon endpoint/shape)
-        // On recherche les champs plausibles dans l'ordre.
-        const candidates = [
-            data.value,
-            data.count,
-            data.up_count,
-            data.data && data.data.value,
-            data.data && data.data.count,
-            data.data && data.data.up_count,
-            // parfois la réponse peut être encore plus imbriquée
-            data.data && data.data.data && data.data.data.up_count,
-            data.data && data.data.data && data.data.data.value
-        ];
-        for (const c of candidates) {
-            if (typeof c === 'number' && !Number.isNaN(c)) return c;
-            if (typeof c === 'string' && /^\d+$/.test(c)) return Number(c);
-        }
-        return 0;
-    }
-
-    function updateVisitorDisplayFromData(data) {
-        if (!visitorCountEl) return;
-        visitorCountEl.textContent = safeNumberFromResponse(data);
-    }
-    function updateDownloadDisplayFromData(data) {
-        if (!downloadCountEl) return;
-        downloadCountEl.textContent = safeNumberFromResponse(data);
-    }
-
-    // --- Compteur visiteurs ---
-    (function handleVisitorCounter() {
-        if (!visitorCountEl) return;
-
-        if (localStorage.getItem(visitedFlag) !== 'true') {
-            fetch(`${visitsUrl}/up`)
-                .then(response => response.json())
-                .then(data => {
-                    updateVisitorDisplayFromData(data);
-                    localStorage.setItem(visitedFlag, 'true');
-                })
-                .catch(err => {
-                    console.error('Erreur incrémentation visiteurs:', err);
-                    visitorCountEl.textContent = '0';
-                });
-        } else {
-            fetch(visitsUrl)
-                .then(response => response.json())
-                .then(data => updateVisitorDisplayFromData(data))
-                .catch(err => {
-                    console.error('Erreur récupération visiteurs:', err);
-                    visitorCountEl.textContent = '0';
-                });
-        }
-    })();
-
-    // --- Compteur téléchargements ---
-    (function handleDownloadCounter() {
-        if (downloadCountEl) {
-            fetch(downloadsUrl)
-                .then(response => response.json())
-                .then(data => updateDownloadDisplayFromData(data))
-                .catch(err => {
-                    console.error('Erreur récupération téléchargements:', err);
-                    downloadCountEl.textContent = '0';
-                });
-        }
-
-        if (downloadBtn) {
-            downloadBtn.addEventListener('click', () => {
-                // Le navigateur télécharge le PDF (attribut download) : ici on incrémente seulement le compteur
-                fetch(`${downloadsUrl}/up`, { method: 'GET', keepalive: true })
-                    .then(response => response.json())
-                    .then(data => {
-                        // la réponse contient généralement data.data.up_count
-                        updateDownloadDisplayFromData(data);
-                    })
-                    .catch(err => {
-                        console.error('Erreur incrémentation téléchargements:', err);
-                    });
-            });
-        }
-    })();
-});
-</script>
+<script src="js/counters.js"></script>
 
 <!-- Empêcher le clic droit sur les images -->
-<script>
-    document.addEventListener('contextmenu', function (e) {
-        if (e.target.tagName === 'IMG') {
-            e.preventDefault();
-        }
-    });
-</script>
+<script src="js/image-context-menu.js"></script>
 
 </body>
 </html>
