@@ -113,7 +113,7 @@
 
             <!-- Bouton téléchargement -->
             <div class="col-12 col-lg-auto text-center">
-                <a href="CV_ANTHONY_DEGEILH_CDA.pdf" target="_blank" id="download-cv-btn">
+                <a href="CV_ANTHONY_DEGEILH_CDA.pdf" download id="download-cv-btn">
                     <i class="fa-solid fa-download fs-4"></i>
                     <span class="ms-2 text-center lh-1">
                         Télécharger mon CV en PDF
@@ -990,11 +990,8 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         if (downloadBtn) {
-            downloadBtn.addEventListener('click', (e) => {
-                const href = downloadBtn.href;
-                const openTarget = downloadBtn.target;
-
-                // incrémenter le compteur (keepalive pour les navigations)
+            downloadBtn.addEventListener('click', () => {
+                // Le navigateur télécharge le PDF (attribut download) : ici on incrémente seulement le compteur
                 fetch(`${downloadsUrl}/up`, { method: 'GET', keepalive: true })
                     .then(response => response.json())
                     .then(data => {
@@ -1003,22 +1000,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     })
                     .catch(err => {
                         console.error('Erreur incrémentation téléchargements:', err);
-                    })
-                    .finally(() => {
-                        try {
-                            if (href) {
-                                if (openTarget === '_blank') {
-                                    window.open(href, '_blank', 'noopener');
-                                } else {
-                                    window.location.href = href;
-                                }
-                            }
-                        } catch (err) {
-                            console.error('Impossible d\'ouvrir le CV après incrémentation:', err);
-                        }
                     });
-
-                e.preventDefault();
             });
         }
     })();
