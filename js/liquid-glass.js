@@ -1,7 +1,7 @@
 // Réfraction Liquid Glass (librairie quick-liquid) sur les contrôles et les panneaux.
 // Actif uniquement quand body porte la classe "liquid-style" ; suit le mode clair/sombre.
 // Amélioration progressive : si ce module ne charge pas, le rendu CSS de css/liquid-glass.css reste en place.
-import { LiquidGlassEngine } from 'https://cdn.jsdelivr.net/npm/quick-liquid@0.2.0/dist/index.mjs';
+import { LiquidGlassEngine } from './quick-liquid.js';
 
 const LIQUID_CLASS = 'liquid-style';
 const DARK_CLASS = 'dark-mode';
